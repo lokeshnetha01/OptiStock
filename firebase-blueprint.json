@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "products": {
+      "title": "Products",
+      "description": "Inventory product catalog items with stock and reorder levels",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "currentStock": { "type": "number" },
+        "reorderLevel": { "type": "number" },
+        "supplier": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["name", "category", "currentStock", "reorderLevel"]
+    },
+    "sales": {
+      "title": "Sales",
+      "description": "Sales transactions log for inventory items",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "date": { "type": "string" },
+        "quantitySold": { "type": "number" },
+        "price": { "type": "number" },
+        "promotion": { "type": "boolean" }
+      },
+      "required": ["productId", "quantitySold", "price"]
+    },
+    "predictions": {
+      "title": "Predictions",
+      "description": "AI demand predictions and PO recommendations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "predictionDate": { "type": "string" },
+        "predictedDemand": { "type": "number" },
+        "confidence": { "type": "number" },
+        "recommendedOrder": { "type": "number" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["productId", "predictedDemand", "confidence"]
+    },
+    "inventoryAlerts": {
+      "title": "Inventory Alerts",
+      "description": "Stock alerts and system notifications",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "type": { "type": "string" },
+        "message": { "type": "string" },
+        "severity": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["productId", "type", "message"]
+    }
+  }
+}
